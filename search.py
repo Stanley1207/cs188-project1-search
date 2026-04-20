@@ -87,16 +87,75 @@ def depthFirstSearch(problem: SearchProblem):
     print("Start's successors:", problem.getSuccessors(problem.getStartState()))
     """
     "*** YOUR CODE HERE ***"
-    util.raiseNotDefined()
+    visited = set()
+    stack = util.Stack()
+    start_state = problem.getStartState()
+    stack.push((start_state, []))
+    
+    while not stack.isEmpty():
+        current_state, actions = stack.pop()
 
+        if current_state in visited:
+            continue
+
+        visited.add(current_state)
+
+        if problem.isGoalState(current_state):
+            return actions
+        
+        successors = problem.getSuccessors(current_state)
+        for next_state, action, cost in successors:
+            if next_state not in visited:
+                new_actions = actions + [action]
+                stack.push((next_state, new_actions))
+
+    util.raiseNotDefined()
+    
 def breadthFirstSearch(problem: SearchProblem):
     """Search the shallowest nodes in the search tree first."""
     "*** YOUR CODE HERE ***"
+
+    visited = set()
+    queue = util.Queue()
+
+    start_state = problem.getStartState()
+    queue.push((start_state,[]))
+
+    while not queue.isEmpty():
+        current_state, actions = queue.pop()
+        if current_state in visited:
+            continue
+        visited.add(current_state)
+
+        if problem.isGoalState(current_state):
+            return actions
+        
+        successors = problem.getSuccessors(current_state)
+        for next_state, action, cost in successors:
+            if next_state not in visited:
+                new_action = actions + [action]
+                queue.push((next_state, new_action))
+
     util.raiseNotDefined()
 
 def uniformCostSearch(problem: SearchProblem):
     """Search the node of least total cost first."""
     "*** YOUR CODE HERE ***"
+
+    priority_queue = util.PriorityQueue()
+    visited = set()
+    start_state = problem.getStartState()
+    priority_queue.push((start_state, [], 0))
+
+    while not priority_queue.isEmpty():
+        current_state, actions, total_cost = priority_queue.pop()
+        if current_state in visited:
+            continue
+        visited.add(current_state)
+        
+
+
+
     util.raiseNotDefined()
 
 def nullHeuristic(state, problem=None):
